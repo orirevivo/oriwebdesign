@@ -1,0 +1,63 @@
+/* legal pages: the quote sheet, as a page */
+:root{
+  --ink:#111111;
+  --text:#3D3D3D;
+  --muted:#666666;
+  --soft:#F4F4F4;
+  --line:#E3E3E3;
+  --red:#D42A31;
+  --red-hi:#F2474D;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --gutter:clamp(16px,5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#fff}
+body{margin:0;color:var(--text);font:400 18px/1.75 var(--f);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(17,17,17,.4)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:10;padding:12px 18px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-color:var(--red);text-decoration-thickness:2px}}
+
+.bar{display:flex;height:8px}
+.bar .r{width:37.5%;background:var(--red)}
+.bar .k{flex:1;background:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1120px;margin:0 auto;padding:18px var(--gutter);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:stretch;gap:10px;min-height:44px;padding-block:4px;color:var(--ink);text-decoration:none}
+.brand-slash{flex:none;width:4px;background:var(--red);border-radius:2px;transform:skewX(-14deg)}
+.brand-text{display:flex;flex-direction:column;justify-content:center}
+.brand-name{font:900 22px/1 var(--f);letter-spacing:-.01em}
+.brand-sub{margin-top:5px;font:700 9.5px/1 var(--f);letter-spacing:.36em;color:var(--red);direction:ltr;text-align:right;margin-inline-end:-.36em}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
+
+.doc{max-width:780px;margin:0 auto;padding:clamp(40px,7vw,88px) var(--gutter) clamp(64px,9vw,120px)}
+.doc h1{margin:0;font:900 clamp(42px,7vw,72px)/1 var(--f);letter-spacing:-.02em;color:var(--ink)}
+.updated{margin:14px 0 0;font-size:15px;color:var(--muted)}
+.summary{margin:32px 0 0;padding:20px 24px;background:var(--soft);border:1px solid var(--line)}
+.summary p{margin:0}
+.doc h2{display:flex;align-items:center;gap:10px;margin:48px 0 0;font:800 clamp(21px,2.2vw,25px)/1.3 var(--f);color:var(--ink)}
+.doc h2::before{content:"";flex:none;width:5px;height:1em;background:var(--red);transform:skewX(-14deg)}
+.doc p,.doc ul{margin:14px 0 0}
+.doc ul{padding-inline-start:1.3em}
+.doc li+li{margin-top:8px}
+.doc strong{font-weight:700;color:var(--ink)}
+.note-open{margin-top:24px;padding:14px 18px;border:1px dashed var(--red);font-size:16px}
+
+.foot{background:#0A0A0A;color:#F4F4F4;padding:48px var(--gutter) calc(36px + env(safe-area-inset-bottom,0px))}
+.foot-in{max-width:1120px;margin:0 auto}
+.foot .line{margin:0;font-size:17px}
+.foot .line b{color:var(--red-hi);font-weight:800}
+.foot p{margin:8px 0 0;color:#B4B4B4;font-size:15px;line-height:1.8}
+.foot p a{color:#fff}
+.foot ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px}
+.foot li a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#F4F4F4;text-decoration-color:rgba(244,244,244,.4)}
+.foot li a[aria-current="page"]{text-decoration-color:var(--red-hi);text-decoration-thickness:2px}
+.foot :focus-visible{outline-color:var(--red-hi)}
+.foot .copy{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#8C8C8C}
+@media (hover:hover) and (pointer:fine){.foot li a:hover{text-decoration-color:var(--red-hi);text-decoration-thickness:2px}}
+
+@media print{.top .back,.foot,.skip,.bar{display:none}}
